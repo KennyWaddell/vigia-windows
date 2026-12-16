@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidad de seguridad (en privado)
+    url: https://github.com/KennyWaddell/vigia-windows/security/advisories/new
+    about: Usa este canal privado para fallos de seguridad en lugar de abrir un Issue público.
+  - name: Preguntas, ideas y resultados en distintas ediciones
+    url: https://github.com/KennyWaddell/vigia-windows/discussions
+    about: Espacio para dudas de OPSEC, perfiles y feedback general.

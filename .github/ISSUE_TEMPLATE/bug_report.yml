@@ -1,0 +1,46 @@
+name: Reporte de bug / compatibilidad
+description: Reporta un fallo o comparte resultados de compatibilidad en tu edición de Windows.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a probar **Vigía Windows**. Por favor, no incluyas datos personales ni vulnerabilidades explotables en público (para fallos de seguridad usa **Security → Report a vulnerability**).
+  - type: dropdown
+    id: camino
+    attributes:
+      label: Camino utilizado
+      options:
+        - "Camino B: vigia-windows.exe (x64)"
+        - "Camino B: vigia-windows-x86.exe (x86)"
+        - "Camino A: batch/vigia-windows.bat"
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Versión y edición de Windows (winver)
+      description: Ejemplo: Windows 10 Home 22H2 (Build 19045) o Windows 7 SP1 x64
+      placeholder: "Windows 11 Pro 23H2 (Build 22631)"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Comando ejecutado
+      placeholder: "vigia-windows.exe --dry-run --profile intermediate"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Qué ocurrió vs. qué esperabas
+      description: Describe el problema de forma clara.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Salida de consola o reporte (sin datos sensibles)
+      render: text

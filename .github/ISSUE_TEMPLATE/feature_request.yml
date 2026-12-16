@@ -1,0 +1,29 @@
+name: Propuesta de mejora / nueva regla
+description: Sugiere una nueva comprobación de auditoría, regla de endurecimiento o mejora de uso.
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen de la propuesta
+      description: Explica qué problema resuelve o qué vector mitiga.
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Perfil donde encajaría
+      options:
+        - "Solo Auditoría (--report)"
+        - "Perfil Básico (--profile basic)"
+        - "Perfil Intermedio / Zero Trust (--profile intermediate)"
+        - "Validación Purple Team (--verificar)"
+        - "Otro / General"
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Impacto en compatibilidad y usabilidad
+      description: ¿Afecta a Windows 7 / 8.1 / Home o requiere advertencia específica para el usuario?

@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Compilar y probar (Windows x64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar MinGW-w64 (MSYS2)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            mingw-w64-x86_64-gcc
+
+      - name: Compilar vigia-windows.exe (x64) con build.bat
+        run: cmd.exe //c build.bat
+
+      - name: Compilar y ejecutar suite de pruebas unitarias
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -DVIGIA_TEST_BUILD -D_WIN32_WINNT=0x0601 -DUNICODE -D_UNICODE \
+            src/main.c src/auditor.c src/hardening.c src/backup.c src/validator.c src/exporter.c \
+            tests/test_suite.c -o tests/test_suite.exe \
+            -ladvapi32 -lnetapi32 -lole32 -loleaut32 -lwbemuuid -lshell32 -liphlpapi -lws2_32 -lbcrypt
+          ./tests/test_suite.exe
+
+      - name: Smoke test CLI (version y help)
+        run: |
+          ./bin/vigia-windows.exe --version
+          ./bin/vigia-windows.exe --help --plain
+
+  hygiene:
+    name: Higiene de archivos Batch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar CRLF y ausencia de BOM en *.bat
+        run: |
+          python3 -c '
+          from pathlib import Path
+          for p in [Path("build.bat"), Path("batch/vigia-windows.bat")]:
+              raw = p.read_bytes()
+              assert not raw.startswith(b"\xef\xbb\xbf"), f"{p} tiene UTF-8 BOM"
+              assert b"\r\n" in raw, f"{p} no tiene saltos CRLF"
+              stripped = raw.replace(b"\r\n", b"")
+              assert b"\n" not in stripped, f"{p} mezcla LF sueltos"
+              print(f"OK: {p} (sin BOM, CRLF estricto)")
+          '
