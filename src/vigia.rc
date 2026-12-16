@@ -1,0 +1,32 @@
+#include <windows.h>
+
+1 ICON "assets/vigia.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0,1,0,0
+PRODUCTVERSION  0,1,0,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       VS_FF_PRERELEASE
+FILEOS          VOS__WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "0C0A04B0"
+        BEGIN
+            VALUE "CompanyName",      "Kenny Waddell"
+            VALUE "FileDescription",  "Vigia Windows - Auditoria y Endurecimiento Defensivo"
+            VALUE "FileVersion",      "0.1.0-beta"
+            VALUE "InternalName",     "vigia-windows"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 Kenny Waddell - GPLv3"
+            VALUE "OriginalFilename", "vigia-windows.exe"
+            VALUE "ProductName",      "Vigia Windows"
+            VALUE "ProductVersion",   "0.1.0-beta"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0C0A, 1200
+    END
+END

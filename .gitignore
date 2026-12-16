@@ -1,0 +1,24 @@
+# Binarios y compilación local
+bin/
+*.exe
+*.o
+*.obj
+*.pdb
+
+# Salidas generadas en ejecución local
+backup_vigia_*/
+auditoria_windows_*.md
+vigia_baseline.json
+aplicar_vigia*.bat
+vigia_baseline_batch.txt
+sysmon-vigia.xml
+tests/*.exe
+*.log
+
+# Secretos y credenciales locales
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+cookies.txt
