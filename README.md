@@ -1,4 +1,10 @@
+![Vigía Windows](assets/banner.jpg)
+
 # Vigía Windows (`v0.1.0-beta`)
+
+[![CI](https://github.com/KennyWaddell/vigia-windows/actions/workflows/ci.yml/badge.svg)](https://github.com/KennyWaddell/vigia-windows/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/KennyWaddell/vigia-windows)](https://github.com/KennyWaddell/vigia-windows/releases/latest)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 Suite de **auditoría, endurecimiento selectivo y validación defensiva (Purple Team)** para sistemas **Windows 7 SP1 hasta Windows 11** (ediciones **Home, Pro, Enterprise, LTSC/LTSB** e ISOs modificadas/Lite).
 
@@ -89,7 +95,7 @@ batch\vigia-windows.bat --report
 
 ## Compilación (Camino B)
 
-> Nota: [.gitignore](.gitignore) excluye la carpeta `bin/` del repositorio Git. Si clonas el código fuente, compila los ejecutables con `build.bat` (o descarga los binarios precompilados desde *GitHub Releases* cuando se publiquen).
+> Nota: [.gitignore](.gitignore) excluye la carpeta `bin/` del repositorio Git. Si clonas el código fuente, compila los ejecutables con `build.bat` (o descarga los binarios precompilados desde [GitHub Releases](https://github.com/KennyWaddell/vigia-windows/releases)).
 
 Requiere [`w64devkit`](https://github.com/skeeto/w64devkit) en `C:\w64devkit` (o `gcc` en `PATH`):
 
